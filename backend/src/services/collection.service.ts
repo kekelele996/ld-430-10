@@ -17,7 +17,7 @@ export class CollectionService {
 
   addAsset(collectionId: string, assetId: string) {
     return this.collectionModel
-      .findByIdAndUpdate(collectionId, { $addToSet: { assetIds: new Types.ObjectId(collectionId) } }, { new: true })
+      .findByIdAndUpdate(collectionId, { $addToSet: { assetIds: new Types.ObjectId(assetId) } }, { new: true })
       .exec();
   }
 }

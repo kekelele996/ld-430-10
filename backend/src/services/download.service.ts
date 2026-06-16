@@ -20,11 +20,11 @@ export class DownloadService {
   async create(assetId: string, user: AuthUser, purpose: DownloadPurpose) {
     const asset = await this.assetService.findOne(assetId);
     if (!asset) throw new NotFoundException('素材不存在');
-    const commercialOnly = [LicenseType.Commercial, LicenseType.CC_BY].includes(asset.licenseType);
+    const commercialOnly = [LicenseType.Commercial, LicenseType.Extended].includes(asset.licenseType);
     if (commercialOnly && user.role === UserRole.Viewer && !user.canDownloadCommercial) {
       throw new ForbiddenException('Commercial 许可素材需要额外权限');
     }
-    await this.assetService.incrementDownload(user.id);
+    await this.assetService.incrementDownload(assetId);
     return this.downloadModel.create({
       assetId: new Types.ObjectId(assetId),
       downloaderId: user.id,

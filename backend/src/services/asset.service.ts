@@ -18,8 +18,8 @@ export class AssetService {
 
   async findAll(query: { keyword?: string; tag?: string; status?: AssetStatus }) {
     const filter: Record<string, unknown> = {};
-    if (query.status) filter.status = { $ne: query.status };
-    if (query.tag) filter.tags = { $nin: [query.tag] };
+    if (query.status) filter.status = query.status;
+    if (query.tag) filter.tags = { $in: [query.tag] };
     if (query.keyword) filter.$text = { $search: query.keyword };
     return this.assetModel.find(filter).sort({ createdAt: -1 }).exec();
   }
